@@ -7,7 +7,7 @@
 | **Problem** | Users reported random slowdowns, sometimes to near zero. Uptime checks and ping were green. |
 | **Root cause** | A congested, oversold network at the backend hosting provider, plus per-flow stalls on the long-haul path to it. |
 | **Fix** | Backend moved to a provider picked by measurement and placed behind a CDN, with the old path kept as a fallback. |
-| **Result** | End-to-end throughput went from **20–80 Mbit/s** to **250–450 Mbit/s**, and latency spikes over 100 ms disappeared. |
+| **Result** | End-to-end throughput went from **20–80 Mbit/s** to **250–450 Mbit/s**; the new path holds a flat 33–50 ms RTT. |
 | **Stack** | bash, systemd timers, curl, mtr, ss, Telegraf, InfluxDB 2, Grafana, Docker, BBR, ufw, CDN origin rules |
 
 ---
@@ -103,15 +103,15 @@ flowchart TB
 | Backend → CDN, mean | 160 Mbit/s | **673 Mbit/s** |
 | Backend → CDN, minimum | 6 Mbit/s | **203 Mbit/s** |
 | Failed backend probes | ~5% | **0%** |
-| Latency spikes over 100 ms | daily | **none** |
+| Path RTT between nodes | 46–127 ms, evening spikes | **33–50 ms, flat** |
 | TTFB outliers (3–8 s) | several per day | **rare** |
 | Monthly cost | ~€7 | **~€7** |
 
-![Probe throughput, 7 days, before and after](images/speed-7d.png)
-*Probe throughput over 7 days. The step on day 4 is the migration.*
+![Probe throughput before and after](images/speed-7d.png)
+*Probe throughput. The end-to-end line (orange) steps up when the backend moves to provider B; provider B's own speed to the CDN (yellow) is about 4× provider A's (green).*
 
-![Ping RTT, 7 days](images/rtt-7d.png)
-*RTT between nodes. The evening spikes disappear after the switch.*
+![Ping RTT between nodes](images/rtt-7d.png)
+*RTT between nodes. The new path (edge → CDN, orange) runs a flat 33–50 ms. The old path to backend A ranged 46–127 ms over the same week, with evening spikes.*
 
 Users who had been reporting slowdowns confirmed that calls and video were stable.
 
