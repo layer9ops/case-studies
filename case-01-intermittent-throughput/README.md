@@ -91,7 +91,7 @@ flowchart TB
 
 1. **New backend provider chosen by measurement, not by price list.** Before migrating, the candidate was tested for 1 hour: upload, ping under load, and speed to a CDN at peak hours. Result: 1.4–1.5 Gbit/s down, 240–600 Mbit/s up, 4 ms to the CDN, 0% loss.
 2. **Backend placed behind a CDN.** The edge node now makes a short hop to a nearby CDN point of presence. The long haul runs over the CDN backbone instead of the problematic public path.
-3. **Origin locked down.** The backend firewall accepts the service port only from published CDN ranges. SSH accepts keys only, from known addresses. The backend IP is not exposed.
+3. **Origin locked down.** The backend firewall accepts the service port only from published CDN ranges. SSH accepts keys only. The backend IP is not exposed.
 4. **Rollout with a canary.** Two users were moved first and their connections checked in the logs. Then everyone was switched in one configuration change. The old backend stayed configured as a fallback, so rollback is a single change.
 5. **TCP tuning.** BBR congestion control was enabled on all nodes.
 
