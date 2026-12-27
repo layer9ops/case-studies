@@ -84,9 +84,9 @@ flowchart TB
         E2 -. "fallback path" .-> B1b[Old backend · provider A]
     end
     BEFORE ~~~ AFTER
-    style B1 fill:#f9bebe,stroke:#c0392b
-    style B2 fill:#caecc8,stroke:#27ae60
-    style CDN fill:#cce3fd,stroke:#2e86de
+    style B1 fill:#f9bebe,stroke:#c0392b,color:#1a1a1a
+    style B2 fill:#caecc8,stroke:#27ae60,color:#1a1a1a
+    style CDN fill:#cce3fd,stroke:#2e86de,color:#1a1a1a
 ```
 
 1. **New backend provider chosen by measurement, not by price list.** Before migrating, the candidate was tested for 1 hour: upload, ping under load, and speed to a CDN at peak hours. Result: 1.4–1.5 Gbit/s down, 240–600 Mbit/s up, 4 ms to the CDN, 0% loss.
