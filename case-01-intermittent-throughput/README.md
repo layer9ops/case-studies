@@ -125,5 +125,5 @@ Users who had been reporting slowdowns confirmed that calls and video were stabl
 
 ---
 
-*The monitoring toolkit used here is open source: [link to repository].*
+*The monitoring toolkit used here is open source: [pathwatch](https://github.com/layer9ops/pathwatch).*
 *Details are anonymized: addresses, provider names, and system names are omitted or changed.*
