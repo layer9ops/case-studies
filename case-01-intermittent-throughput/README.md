@@ -126,4 +126,5 @@ Users who had been reporting slowdowns confirmed that calls and video were stabl
 ---
 
 *The monitoring toolkit used here is open source: [pathwatch](https://github.com/layer9ops/pathwatch).*
+*The story behind this case, as an article: [Ping was green, throughput was dead](https://dev.to/layer9ops/ping-was-green-throughput-was-dead-catching-an-intermittent-network-problem-between-two-vps-c86) on dev.to.*
 *Details are anonymized: addresses, provider names, and system names are omitted or changed.*
